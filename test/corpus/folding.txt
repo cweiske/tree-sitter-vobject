@@ -1,0 +1,119 @@
+================================================================================
+Folded value
+================================================================================
+
+DESCRIPTION:This is a lo
+ ng description
+  that exists on a long line.
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (property
+    (property_name)
+    (value)))
+
+================================================================================
+Folded value with tab
+================================================================================
+
+NOTE:abc
+	def
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (property
+    (property_name)
+    (value)))
+
+================================================================================
+Fold directly after the colon
+================================================================================
+
+NOTE:
+ value on next line
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (property
+    (property_name)
+    (value)))
+
+================================================================================
+Fold between parameters
+================================================================================
+
+ATTENDEE;RSVP=TRUE;
+ DELEGATED-FROM="mailto:c@example.com":mailto:e@example.com
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (property
+    (property_name)
+    (parameter
+      (parameter_name)
+      (parameter_value))
+    (parameter
+      (parameter_name)
+      (parameter_value
+        (quoted_string)))
+    (value)))
+
+================================================================================
+Fold inside a parameter name
+================================================================================
+
+ATTENDEE;PARTSTAT=DELEGATED;DELEGATED-
+ TO="mailto:e@example.com":mailto:c@example.com
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (property
+    (property_name)
+    (parameter
+      (parameter_name)
+      (parameter_value))
+    (parameter
+      (parameter_name)
+      (parameter_value
+        (quoted_string)))
+    (value)))
+
+================================================================================
+Fold inside a property name and a quoted string
+================================================================================
+
+DESCRI
+ PTION;X-A="a
+  b":c
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (property
+    (property_name)
+    (parameter
+      (parameter_name)
+      (parameter_value
+        (quoted_string)))
+    (value)))
+
+================================================================================
+Fold inside an escape-containing value
+================================================================================
+
+NOTE:line one\n
+ line two\, still
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (property
+    (property_name)
+    (value
+      (escape_sequence)
+      (escape_sequence))))

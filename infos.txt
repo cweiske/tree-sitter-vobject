@@ -1,0 +1,8 @@
+vcard:
+https://www.rfc-editor.org/info/rfc6350/
+
+RFC 5545: Internet Calendaring and Scheduling Core Object Specification (iCalendar)
+https://www.rfc-editor.org/info/rfc5545/
+
+RFC 7986: New Properties for iCalendar
+https://www.rfc-editor.org/info/rfc7986/

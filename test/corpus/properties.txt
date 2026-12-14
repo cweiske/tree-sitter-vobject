@@ -1,0 +1,207 @@
+================================================================================
+Group prefix
+================================================================================
+
+item1.TEL:+1-555-555-5555
+item1.X-ABLabel:Mobile
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (property
+    (group)
+    (property_name)
+    (value))
+  (property
+    (group)
+    (property_name)
+    (value)))
+
+================================================================================
+Parameters with single and multiple values
+================================================================================
+
+TEL;VALUE=uri;TYPE=work,voice;PREF=1:tel:+1-418-656-9254
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (property
+    (property_name)
+    (parameter
+      (parameter_name)
+      (parameter_value))
+    (parameter
+      (parameter_name)
+      (parameter_value)
+      (parameter_value))
+    (parameter
+      (parameter_name)
+      (parameter_value))
+    (value)))
+
+================================================================================
+Quoted parameter values containing separators
+================================================================================
+
+ATTENDEE;DELEGATED-TO="mailto:a@example.com","mailto:b@example.com":mailto:c@example.com
+ADR;LABEL="Mr. John Q. Public, Esq.\nMail Drop: TNE QB":;;123 Main;Any Town
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (property
+    (property_name)
+    (parameter
+      (parameter_name)
+      (parameter_value
+        (quoted_string))
+      (parameter_value
+        (quoted_string)))
+    (value))
+  (property
+    (property_name)
+    (parameter
+      (parameter_name)
+      (parameter_value
+        (quoted_string)))
+    (value)))
+
+================================================================================
+Empty parameter values
+================================================================================
+
+X-FOO;X-A=;X-B="":v
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (property
+    (property_name)
+    (parameter
+      (parameter_name))
+    (parameter
+      (parameter_name)
+      (parameter_value
+        (quoted_string)))
+    (value)))
+
+================================================================================
+Bare parameters (vCard 2.1)
+================================================================================
+
+TEL;HOME;VOICE:+1-555-555-1212
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (property
+    (property_name)
+    (parameter
+      (parameter_name))
+    (parameter
+      (parameter_name))
+    (value)))
+
+================================================================================
+RFC 6868 caret encoding in parameter values
+================================================================================
+
+GEO;X-ADDRESS="Pittsburgh Pirates^n115 Federal St^nPittsburgh, PA 15212":geo:40.446816,-80.00566
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (property
+    (property_name)
+    (parameter
+      (parameter_name)
+      (parameter_value
+        (quoted_string)))
+    (value)))
+
+================================================================================
+Empty value
+================================================================================
+
+NOTE:
+X-EMPTY;TYPE=x:
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (property
+    (property_name))
+  (property
+    (property_name)
+    (parameter
+      (parameter_name)
+      (parameter_value))))
+
+================================================================================
+Value with leading space and colons
+================================================================================
+
+SUMMARY: Meeting: 10:00
+URL:http://example.com:8080/a;b,c
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (property
+    (property_name)
+    (value))
+  (property
+    (property_name)
+    (value)))
+
+================================================================================
+Escape sequences
+================================================================================
+
+NOTE:a\, b\; c\\ d\ne\N
+N:Public;John;Quinlan;Mr.;Esq.
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (property
+    (property_name)
+    (value
+      (escape_sequence)
+      (escape_sequence)
+      (escape_sequence)
+      (escape_sequence)
+      (escape_sequence)))
+  (property
+    (property_name)
+    (value)))
+
+================================================================================
+Lone backslash at end of value
+================================================================================
+
+NOTE:C:\
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (property
+    (property_name)
+    (value
+      (escape_sequence))))
+
+================================================================================
+No trailing newline
+================================================================================
+
+BEGIN:VCARD
+END:VCARD
+--------------------------------------------------------------------------------
+
+(source_file
+  (component
+    (begin
+      (component_name))
+    (end
+      (component_name))))

@@ -1,0 +1,209 @@
+================================================================================
+Minimal vCard
+================================================================================
+
+BEGIN:VCARD
+VERSION:4.0
+FN:Simon Perreault
+END:VCARD
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (component
+    (begin
+      (component_name))
+    (property
+      (property_name)
+      (value))
+    (property
+      (property_name)
+      (value))
+    (end
+      (component_name))))
+
+================================================================================
+Nested iCalendar components
+================================================================================
+
+BEGIN:VCALENDAR
+VERSION:2.0
+BEGIN:VEVENT
+UID:19970610T172345Z-AF23B2@example.com
+BEGIN:VALARM
+ACTION:DISPLAY
+END:VALARM
+END:VEVENT
+END:VCALENDAR
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (component
+    (begin
+      (component_name))
+    (property
+      (property_name)
+      (value))
+    (component
+      (begin
+        (component_name))
+      (property
+        (property_name)
+        (value))
+      (component
+        (begin
+          (component_name))
+        (property
+          (property_name)
+          (value))
+        (end
+          (component_name)))
+      (end
+        (component_name)))
+    (end
+      (component_name))))
+
+================================================================================
+Multiple objects in one file
+================================================================================
+
+BEGIN:VCARD
+FN:A
+END:VCARD
+BEGIN:VCARD
+FN:B
+END:VCARD
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (component
+    (begin
+      (component_name))
+    (property
+      (property_name)
+      (value))
+    (end
+      (component_name)))
+  (component
+    (begin
+      (component_name))
+    (property
+      (property_name)
+      (value))
+    (end
+      (component_name))))
+
+================================================================================
+Empty component
+================================================================================
+
+BEGIN:VCARD
+END:VCARD
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (component
+    (begin
+      (component_name))
+    (end
+      (component_name))))
+
+================================================================================
+Case-insensitive BEGIN and END
+================================================================================
+
+begin:vCard
+fn:Bjorn Jensen
+End:VCARD
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (component
+    (begin
+      (component_name))
+    (property
+      (property_name)
+      (value))
+    (end
+      (component_name))))
+
+================================================================================
+Blank lines between and inside objects
+================================================================================
+
+
+BEGIN:VCARD
+
+FN:A
+
+END:VCARD
+
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (component
+    (begin
+      (component_name))
+    (property
+      (property_name)
+      (value))
+    (end
+      (component_name))))
+
+================================================================================
+Properties outside of a component (RFC 2425)
+================================================================================
+
+cn:Bjorn Jensen
+mail:bjorn@umich.edu
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (property
+    (property_name)
+    (value))
+  (property
+    (property_name)
+    (value)))
+
+================================================================================
+Property names that start with BEGIN or END
+================================================================================
+
+BEGIN:VCARD
+ENDPOINT:x
+BEGINNING:y
+END:VCARD
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (component
+    (begin
+      (component_name))
+    (property
+      (property_name)
+      (value))
+    (property
+      (property_name)
+      (value))
+    (end
+      (component_name))))
+
+================================================================================
+Missing END
+:error
+================================================================================
+
+BEGIN:VCARD
+FN:A
+
+--------------------------------------------------------------------------------
+
+(source_file)
