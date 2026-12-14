@@ -9,8 +9,10 @@
  *
  *   contentline = [group "."] name *(";" param) ":" value CRLF
  *
- * Line folding (CRLF followed by a space or tab) may occur anywhere,
- * so every multi-character token accepts embedded folds.
+ * Line folding (CRLF followed by a space or tab) may occur anywhere per
+ * the RFCs. Parameters and values accept embedded folds; property,
+ * component and group names do not, because they start the line and
+ * real-world software never folds that early.
  * Names are case-insensitive (RFC 5545 3.1, RFC 6350 3.3).
  */
 
@@ -32,14 +34,20 @@ const FOLD = '\\r?\\n[ \\t]';
 const folded = (charClass) => new RegExp(`(${charClass}|${FOLD})+`);
 
 /**
+ * Escape regex special characters.
+ *
+ * @param {string} text
+ * @returns {string}
+ */
+const escapeRegExp = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/**
  * Case-insensitive keyword token.
  *
  * @param {string} word
  * @returns {RegExp}
  */
-const keyword = (word) => new RegExp(
-  word.split('').map((c) => `[${c.toLowerCase()}${c.toUpperCase()}]`).join(''),
-);
+const keyword = (word) => new RegExp(escapeRegExp(word), 'i');
 
 /**
  * Case-insensitive token matching any of the given names.
@@ -48,7 +56,8 @@ const keyword = (word) => new RegExp(
  * @returns {RegExp}
  */
 const anyKeyword = (names) => new RegExp(
-  '(' + names.map((n) => keyword(n).source).join('|') + ')',
+  '(' + names.map(escapeRegExp).join('|') + ')',
+  'i',
 );
 
 /**
@@ -172,7 +181,13 @@ export default grammar({
       ),
     ),
 
-    group: $ => $._identifier,
+    // A group may also be named like a property with a split value
+    group: $ => choice(
+      $._identifier,
+      $._list_property_name,
+      $._structured_property_name,
+      $._recur_property_name,
+    ),
 
     property_name: $ => $._identifier,
 
@@ -194,7 +209,9 @@ export default grammar({
       )),
     ),
 
-    parameter_name: $ => $._identifier,
+    // Long lines get folded in their parameters, so folds are accepted
+    // here, but not in property and component names.
+    parameter_name: $ => $._folded_identifier,
 
     parameter_value: $ => choice(
       $.quoted_string,
@@ -241,7 +258,7 @@ export default grammar({
     ),
 
     recur_part: $ => seq(
-      field('name', alias($._identifier, $.recur_part_name)),
+      field('name', alias($._folded_identifier, $.recur_part_name)),
       '=',
       optional(seq(
         field('value', $.text),
@@ -267,8 +284,12 @@ export default grammar({
     // \\ \; \, \n \N; a backslash at the end of a line stays literal
     escape_sequence: _ => /\\[^\r\n]?/,
 
-    // ALPHA / DIGIT / "-" per spec; "_" appears in the wild
-    _identifier: _ => folded('[A-Za-z0-9_-]'),
+    // ALPHA / DIGIT / "-" per spec; "_" appears in the wild.
+    // Property, component and group names: no line folds.
+    _identifier: _ => /[A-Za-z0-9_-]+/,
+
+    // Parameter names and recurrence rule parts may contain line folds
+    _folded_identifier: _ => folded('[A-Za-z0-9_-]'),
 
     // One or more line breaks; blank lines are tolerated
     _eol: _ => /(\r?\n)+/,

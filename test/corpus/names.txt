@@ -1,0 +1,76 @@
+================================================================================
+Folds are not allowed in property names
+:error
+================================================================================
+
+DT
+ STAMP:19970610T172345Z
+
+--------------------------------------------------------------------------------
+
+================================================================================
+Folds are not allowed in component names
+:error
+================================================================================
+
+BEGIN:VEV
+ ENT
+END:VEVENT
+
+--------------------------------------------------------------------------------
+
+================================================================================
+Folds in parameter names and recurrence rule parts
+================================================================================
+
+ATTENDEE;PARTSTAT=DELEGATED;DELEGATED-
+ TO="mailto:e@example.com":mailto:d@example.com
+RRULE:FREQ=YEARLY;BYMO
+ NTH=1
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (property
+    (property_name)
+    (parameter
+      (parameter_name)
+      (parameter_value))
+    (parameter
+      (parameter_name)
+      (parameter_value
+        (quoted_string)))
+    (value))
+  (property
+    (property_name)
+    (recur_value
+      (recur_part
+        (recur_part_name)
+        (text))
+      (recur_part
+        (recur_part_name)
+        (text)))))
+
+================================================================================
+Groups named like properties with split values
+================================================================================
+
+N.NOTE:a
+categories.TEL:b
+RRULE.X-A:c
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (property
+    (group)
+    (property_name)
+    (value))
+  (property
+    (group)
+    (property_name)
+    (value))
+  (property
+    (group)
+    (property_name)
+    (value)))

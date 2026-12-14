@@ -84,11 +84,11 @@ ATTENDEE;PARTSTAT=DELEGATED;DELEGATED-
     (value)))
 
 ================================================================================
-Fold inside a property name and a quoted string
+Fold inside a parameter name and a quoted string
 ================================================================================
 
-DESCRI
- PTION;X-A="a
+DESCRIPTION;X
+ -A="a
   b":c
 
 --------------------------------------------------------------------------------
