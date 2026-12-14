@@ -17,7 +17,8 @@
       ],
       "injection-regex": "^(vobject|vcard|vcf|icalendar|ical|ics)$",
       "class-name": "TreeSitterVObject",
-      "highlights": "queries/highlights.scm"
+      "highlights": "queries/highlights.scm",
+      "tags": "queries/tags.scm"
     }
   ],
   "metadata": {
