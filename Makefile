@@ -8,6 +8,10 @@ SRC_DIR := src
 
 TS ?= tree-sitter
 
+# Language ABI of the generated parser. 14 can be loaded by libtree-sitter
+# 0.20 and newer (e.g. Emacs' treesit); 15 requires libtree-sitter >= 0.25.
+ABI ?= 14
+
 # install directory layout
 PREFIX ?= /usr/local
 DATADIR ?= $(PREFIX)/share
@@ -73,11 +77,14 @@ $(LANGUAGE_NAME).pc: bindings/c/$(LANGUAGE_NAME).pc.in
 		-e 's|@PROJECT_HOMEPAGE_URL@|$(HOMEPAGE_URL)|' \
 		-e 's|@CMAKE_INSTALL_PREFIX@|$(PREFIX)|' $< > $@
 
-$(SRC_DIR)/grammar.json: grammar.js
-	$(TS) generate --no-parser $^
+$(SRC_DIR)/grammar.json: grammar.js data/properties.json
+	$(TS) generate --no-parser $<
 
 $(PARSER): $(SRC_DIR)/grammar.json
-	$(TS) generate $^
+	$(TS) generate --abi $(ABI) $^
+
+generate:
+	$(TS) generate --abi $(ABI)
 
 install: all
 	install -d '$(DESTDIR)$(DATADIR)'/tree-sitter/queries/vobject '$(DESTDIR)$(INCLUDEDIR)'/tree_sitter '$(DESTDIR)$(PCLIBDIR)' '$(DESTDIR)$(LIBDIR)'
@@ -113,4 +120,4 @@ clean:
 test:
 	$(TS) test
 
-.PHONY: all install uninstall clean test
+.PHONY: all install uninstall clean test generate
