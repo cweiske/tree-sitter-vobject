@@ -1,0 +1,6 @@
+BEGIN:VRESOURCE
+UID:456789-abcdef-98765432
+NAME:The projector
+RESOURCE-TYPE:projector
+STRUCTURED-DATA;VALUE=URI:http://dir.example.com/projectors/3d.vcf
+END:VRESOURCE

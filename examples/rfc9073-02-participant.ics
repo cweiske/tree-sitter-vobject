@@ -1,0 +1,7 @@
+BEGIN:PARTICIPANT
+UID: em9lQGZvb2GFtcGxlLmNvbQ
+STRUCTURED-DATA;VALUE=URI;
+ http://dir.example.com/vcard/contacts/contact1.vcf
+PARTICIPANT-TYPE:CONTACT
+DESCRIPTION:A contact
+END:PARTICIPANT

@@ -1,0 +1,85 @@
+Relevant RFCs for a vobject (vCard + iCalendar) tree-sitter grammar
+=====================================================================
+
+Shared syntax / general
+-----------------------
+RFC 5234: Augmented BNF for Syntax Specifications: ABNF
+https://www.rfc-editor.org/info/rfc5234/
+
+RFC 2425: A MIME Content-Type for Directory Information
+https://www.rfc-editor.org/info/rfc2425/
+
+RFC 6868: Parameter Value Encoding in iCalendar and vCard
+https://www.rfc-editor.org/info/rfc6868/
+
+
+vCard
+-----
+RFC 2426: vCard MIME Directory Profile  (vCard 3.0)
+https://www.rfc-editor.org/info/rfc2426/
+
+RFC 6350: vCard Format Specification  (vCard 4.0)
+https://www.rfc-editor.org/info/rfc6350/
+
+RFC 2739: Calendar Attributes for vCard and LDAP
+https://www.rfc-editor.org/info/rfc2739/
+
+RFC 4770: vCard Extensions for Instant Messaging (IMPP)
+https://www.rfc-editor.org/info/rfc4770/
+
+RFC 6474: vCard Format Extensions: Place of Birth, Place and Date of Death
+https://www.rfc-editor.org/info/rfc6474/
+
+RFC 6715: vCard Format Extensions: Representing vCard Extensions Defined by the Open Mobile Alliance (OMA) Converged Address Book (CAB) Group
+https://www.rfc-editor.org/info/rfc6715/
+
+RFC 6869: vCard KIND:device
+https://www.rfc-editor.org/info/rfc6869/
+
+RFC 8605: vCard Format Extensions: ICANN Extensions for the Registration Data Access Protocol (RDAP)
+https://www.rfc-editor.org/info/rfc8605/
+
+RFC 9554: vCard Format Extensions for JSContact
+https://www.rfc-editor.org/info/rfc9554/
+
+
+iCalendar
+---------
+RFC 2445: Internet Calendaring and Scheduling Core Object Specification (iCalendar)  (obsoleted by RFC 5545)
+https://www.rfc-editor.org/info/rfc2445/
+
+RFC 5545: Internet Calendaring and Scheduling Core Object Specification (iCalendar)
+https://www.rfc-editor.org/info/rfc5545/
+
+RFC 5546: iCalendar Transport-Independent Interoperability Protocol (iTIP)
+https://www.rfc-editor.org/info/rfc5546/
+
+RFC 6047: iCalendar Message-Based Interoperability Protocol (iMIP)
+https://www.rfc-editor.org/info/rfc6047/
+
+RFC 7529: Non-Gregorian Recurrence Rules in the Internet Calendaring and Scheduling Core Object Specification (iCalendar)
+https://www.rfc-editor.org/info/rfc7529/
+
+RFC 7953: Calendar Availability
+https://www.rfc-editor.org/info/rfc7953/
+
+RFC 7986: New Properties for iCalendar
+https://www.rfc-editor.org/info/rfc7986/
+
+RFC 8607: Calendaring Extensions to WebDAV (CalDAV): Managed Attachments
+https://www.rfc-editor.org/info/rfc8607/
+
+RFC 9073: Event Publishing Extensions to iCalendar
+https://www.rfc-editor.org/info/rfc9073/
+
+RFC 9074: "VALARM" Extensions for iCalendar
+https://www.rfc-editor.org/info/rfc9074/
+
+RFC 9253: Support for iCalendar Relationships
+https://www.rfc-editor.org/info/rfc9253/
+
+
+Not RFCs, but relevant for legacy files
+---------------------------------------
+vCard 2.1 and vCalendar 1.0 (Versit Consortium, 1996); no RFC exists.
+They allow bare parameters (TEL;HOME:...) and QUOTED-PRINTABLE soft line breaks.

@@ -1,0 +1,13 @@
+BEGIN:PARTICIPANT
+UID: em9lQGZvb2GFtcGxlLmNdrt
+STRUCTURED-DATA;VALUE=URI;
+ http://dir.example.com/vcard/contacts/my-card.vcf
+PARTICIPANT-TYPE:SPEAKER
+DESCRIPTION:A participant
+BEGIN:VLOCATION
+UID:123456-abcdef-98765432
+NAME:My home location
+STRUCTURED-DATA;VALUE=URI:
+ http://dir.example.com/addresses/my-home.vcf
+END:VLOCATION
+END:PARTICIPANT
