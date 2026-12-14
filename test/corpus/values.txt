@@ -1,0 +1,299 @@
+================================================================================
+Structured value (vCard N)
+================================================================================
+
+N:Stevenson;John;Philip,Paul;Dr.;Jr.,M.D.,A.C.P.
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (property
+    (property_name)
+    (structured_value
+      (field
+        (text))
+      (field
+        (text))
+      (field
+        (text)
+        (text))
+      (field
+        (text))
+      (field
+        (text)
+        (text)
+        (text)))))
+
+================================================================================
+Structured value with empty fields
+================================================================================
+
+ADR;TYPE=home:;;123 Main Street;Any Town;CA;91921-1234;U.S.A.
+N:;;;;
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (property
+    (property_name)
+    (parameter
+      (parameter_name)
+      (parameter_value))
+    (structured_value
+      (field
+        (text))
+      (field
+        (text))
+      (field
+        (text))
+      (field
+        (text))
+      (field
+        (text))))
+  (property
+    (property_name)
+    (structured_value)))
+
+================================================================================
+Structured value with escapes and a group
+================================================================================
+
+item2.ORG:ABC\, Inc.;North American Division;Marketing
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (property
+    (group)
+    (property_name)
+    (structured_value
+      (field
+        (text
+          (escape_sequence)))
+      (field
+        (text))
+      (field
+        (text)))))
+
+================================================================================
+Structured value (iCalendar REQUEST-STATUS and GEO)
+================================================================================
+
+REQUEST-STATUS:3.1;Invalid property value;DTSTART:96-Apr-01
+GEO:37.386013;-122.082932
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (property
+    (property_name)
+    (structured_value
+      (field
+        (text))
+      (field
+        (text))
+      (field
+        (text))))
+  (property
+    (property_name)
+    (structured_value
+      (field
+        (text))
+      (field
+        (text)))))
+
+================================================================================
+Folded structured value
+================================================================================
+
+ADR:;;123 Main
+  Street;Any Town
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (property
+    (property_name)
+    (structured_value
+      (field
+        (text))
+      (field
+        (text)))))
+
+================================================================================
+List values
+================================================================================
+
+CATEGORIES:APPOINTMENT,EDUCATION
+NICKNAME:Jim,Jimmie
+EXDATE:19960402T010000Z,19960403T010000Z,19960404T010000Z
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (property
+    (property_name)
+    (list_value
+      (text)
+      (text)))
+  (property
+    (property_name)
+    (list_value
+      (text)
+      (text)))
+  (property
+    (property_name)
+    (list_value
+      (text)
+      (text)
+      (text))))
+
+================================================================================
+List value with empty items, escapes and a semicolon
+================================================================================
+
+CATEGORIES:,a,,b\,c;d
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (property
+    (property_name)
+    (list_value
+      (text)
+      (text
+        (escape_sequence)))))
+
+================================================================================
+Recurrence rule
+================================================================================
+
+RRULE:FREQ=MONTHLY;BYDAY=MO,TU,WE,TH,FR;BYSETPOS=-1
+EXRULE:FREQ=YEARLY;UNTIL=20000131T090000Z;BYMONTH=1;BYDAY=SU,MO
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (property
+    (property_name)
+    (recur_value
+      (recur_part
+        (recur_part_name)
+        (text))
+      (recur_part
+        (recur_part_name)
+        (text)
+        (text)
+        (text)
+        (text)
+        (text))
+      (recur_part
+        (recur_part_name)
+        (text))))
+  (property
+    (property_name)
+    (recur_value
+      (recur_part
+        (recur_part_name)
+        (text))
+      (recur_part
+        (recur_part_name)
+        (text))
+      (recur_part
+        (recur_part_name)
+        (text))
+      (recur_part
+        (recur_part_name)
+        (text)
+        (text)))))
+
+================================================================================
+Recurrence rule with trailing semicolon and folding
+================================================================================
+
+RRULE:FREQ=DAILY;
+ COUNT=10;
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (property
+    (property_name)
+    (recur_value
+      (recur_part
+        (recur_part_name)
+        (text))
+      (recur_part
+        (recur_part_name)
+        (text)))))
+
+================================================================================
+Known property names are case-insensitive
+================================================================================
+
+categories:a,b
+Adr:;;street
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (property
+    (property_name)
+    (list_value
+      (text)
+      (text)))
+  (property
+    (property_name)
+    (structured_value
+      (field
+        (text)))))
+
+================================================================================
+Names that only start with a known name are not split
+================================================================================
+
+NOTE:a;b,c
+ADRX:a;b
+X-N:a;b
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (property
+    (property_name)
+    (value))
+  (property
+    (property_name)
+    (value))
+  (property
+    (property_name)
+    (value)))
+
+================================================================================
+Empty split values
+================================================================================
+
+N:
+CATEGORIES:
+RRULE:
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (property
+    (property_name))
+  (property
+    (property_name))
+  (property
+    (property_name)))
+
+================================================================================
+Malformed recurrence rule
+:error
+================================================================================
+
+RRULE:FREQ
+
+--------------------------------------------------------------------------------
+
+(source_file)

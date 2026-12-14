@@ -17,6 +17,8 @@
 /// <reference types="tree-sitter-cli/dsl" />
 // @ts-check
 
+import properties from './data/properties.json' with { type: 'json' };
+
 // CRLF (or bare LF) followed by a single whitespace character
 const FOLD = '\\r?\\n[ \\t]';
 
@@ -39,11 +41,66 @@ const keyword = (word) => new RegExp(
   word.split('').map((c) => `[${c.toLowerCase()}${c.toUpperCase()}]`).join(''),
 );
 
+/**
+ * Case-insensitive token matching any of the given names.
+ *
+ * @param {string[]} names
+ * @returns {RegExp}
+ */
+const anyKeyword = (names) => new RegExp(
+  '(' + names.map((n) => keyword(n).source).join('|') + ')',
+);
+
+/**
+ * Property names grouped by how their value is split,
+ * taken from data/properties.json. A name must have the same
+ * value kind in vCard and iCalendar, because the grammar
+ * does not know which format it is parsing.
+ *
+ * @returns {Record<string, string[]>}
+ */
+const propertiesByValueKind = () => {
+  /** @type {Record<string, string>} */
+  const kinds = {};
+  for (const format of ['vcard', 'icalendar']) {
+    for (const [name, def] of Object.entries(properties[format].properties)) {
+      if (kinds[name] && kinds[name] !== def.value) {
+        throw new Error(
+          `${name}: value kind "${def.value}" in ${format} conflicts with "${kinds[name]}"`,
+        );
+      }
+      kinds[name] = def.value;
+    }
+  }
+  /** @type {Record<string, string[]>} */
+  const byKind = { list: [], structured: [], recur: [] };
+  for (const [name, kind] of Object.entries(kinds)) {
+    if (kind !== 'single') {
+      byKind[kind].push(name);
+    }
+  }
+  return byKind;
+};
+
+const VALUE_KINDS = propertiesByValueKind();
+
+/**
+ * ";"-separated parameter list of a property.
+ *
+ * @param {GrammarSymbols<string>} $
+ * @returns {RuleOrLiteral}
+ */
+const parameters = ($) => repeat(seq(';', field('parameter', $.parameter)));
+
 export default grammar({
   name: 'vobject',
 
   // Whitespace is significant: values may start or end with spaces.
   extras: _ => [],
+
+  // Known property names are keywords of the identifier token,
+  // so "NOTE" is not lexed as "N" followed by garbage.
+  word: $ => $._identifier,
 
   rules: {
     // Lines are separated (not terminated) by newlines,
@@ -84,17 +141,46 @@ export default grammar({
 
     component_name: $ => $._identifier,
 
+    // The property name decides how the value is split.
     property: $ => seq(
       optional(seq(field('group', $.group), '.')),
-      field('name', $.property_name),
-      repeat(seq(';', field('parameter', $.parameter))),
-      ':',
-      optional(field('value', $.value)),
+      choice(
+        seq(
+          field('name', $.property_name),
+          parameters($),
+          ':',
+          optional(field('value', $.value)),
+        ),
+        seq(
+          field('name', alias($._list_property_name, $.property_name)),
+          parameters($),
+          ':',
+          optional(field('value', $.list_value)),
+        ),
+        seq(
+          field('name', alias($._structured_property_name, $.property_name)),
+          parameters($),
+          ':',
+          optional(field('value', $.structured_value)),
+        ),
+        seq(
+          field('name', alias($._recur_property_name, $.property_name)),
+          parameters($),
+          ':',
+          optional(field('value', $.recur_value)),
+        ),
+      ),
     ),
 
     group: $ => $._identifier,
 
     property_name: $ => $._identifier,
+
+    _list_property_name: _ => anyKeyword(VALUE_KINDS.list),
+
+    _structured_property_name: _ => anyKeyword(VALUE_KINDS.structured),
+
+    _recur_property_name: _ => anyKeyword(VALUE_KINDS.recur),
 
     // "TYPE=work,voice" or a vCard 2.1 bare parameter like "HOME"
     parameter: $ => seq(
@@ -126,6 +212,57 @@ export default grammar({
     )),
 
     _value_text: _ => folded('[^\\\\\\r\\n]'),
+
+    // CATEGORIES:a,b,c  (empty items are allowed: "a,,c")
+    list_value: $ => choice(
+      seq(
+        alias($._list_text, $.text),
+        repeat(seq(',', optional(alias($._list_text, $.text)))),
+      ),
+      repeat1(seq(',', optional(alias($._list_text, $.text)))),
+    ),
+
+    // N:Public;John;Quinlan,Q.;Mr.;Esq.
+    // Empty fields have no node; count the ";" to get field positions.
+    structured_value: $ => choice(
+      seq($.field, repeat(seq(';', optional($.field)))),
+      repeat1(seq(';', optional($.field))),
+    ),
+
+    field: $ => choice(
+      seq($.text, repeat(seq(',', optional($.text)))),
+      repeat1(seq(',', optional($.text))),
+    ),
+
+    // RRULE:FREQ=WEEKLY;BYDAY=MO,TU;UNTIL=19971224T000000Z
+    recur_value: $ => seq(
+      $.recur_part,
+      repeat(seq(';', optional($.recur_part))),
+    ),
+
+    recur_part: $ => seq(
+      field('name', alias($._identifier, $.recur_part_name)),
+      '=',
+      optional(seq(
+        field('value', $.text),
+        repeat(seq(',', field('value', $.text))),
+      )),
+    ),
+
+    // A single item inside a split value
+    text: $ => repeat1(choice(
+      $._field_text,
+      $.escape_sequence,
+    )),
+
+    _list_text: $ => repeat1(choice(
+      $._list_chunk,
+      $.escape_sequence,
+    )),
+
+    _field_text: _ => folded('[^\\\\;,\\r\\n]'),
+
+    _list_chunk: _ => folded('[^\\\\,\\r\\n]'),
 
     // \\ \; \, \n \N; a backslash at the end of a line stays literal
     escape_sequence: _ => /\\[^\r\n]?/,

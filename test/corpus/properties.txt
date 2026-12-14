@@ -65,7 +65,11 @@ ADR;LABEL="Mr. John Q. Public, Esq.\nMail Drop: TNE QB":;;123 Main;Any Town
       (parameter_name)
       (parameter_value
         (quoted_string)))
-    (value)))
+    (structured_value
+      (field
+        (text))
+      (field
+        (text)))))
 
 ================================================================================
 Empty parameter values
@@ -118,7 +122,10 @@ GEO;X-ADDRESS="Pittsburgh Pirates^n115 Federal St^nPittsburgh, PA 15212":geo:40.
       (parameter_name)
       (parameter_value
         (quoted_string)))
-    (value)))
+    (structured_value
+      (field
+        (text)
+        (text)))))
 
 ================================================================================
 Empty value
@@ -175,7 +182,17 @@ N:Public;John;Quinlan;Mr.;Esq.
       (escape_sequence)))
   (property
     (property_name)
-    (value)))
+    (structured_value
+      (field
+        (text))
+      (field
+        (text))
+      (field
+        (text))
+      (field
+        (text))
+      (field
+        (text)))))
 
 ================================================================================
 Lone backslash at end of value

@@ -25,6 +25,10 @@
 
 (value) @string
 
+(text) @string
+
+(recur_part_name) @variable.parameter
+
 (escape_sequence) @string.escape
 
 ; Punctuation

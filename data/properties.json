@@ -1,0 +1,701 @@
+{
+  "$comment": "Known vCard and iCalendar components and properties. value: single | list (comma-separated) | structured (semicolon-separated fields, each a comma-separated list) | recur (RRULE syntax). components: iCalendar components the property may appear in, * for any.",
+  "vcard": {
+    "components": {
+      "VCARD": {
+        "toplevel": true,
+        "parents": ["VCARD"],
+        "rfcs": [2426, 6350]
+      }
+    },
+    "properties": {
+      "ADR": {
+        "versions": ["2.1", "3.0", "4.0"],
+        "value": "structured",
+        "rfcs": [2426, 6350, 9554]
+      },
+      "AGENT": {
+        "versions": ["2.1", "3.0"],
+        "value": "single",
+        "rfcs": [2426]
+      },
+      "ANNIVERSARY": {
+        "versions": ["4.0"],
+        "value": "single",
+        "rfcs": [6350]
+      },
+      "BDAY": {
+        "versions": ["2.1", "3.0", "4.0"],
+        "value": "single",
+        "rfcs": [2426, 6350]
+      },
+      "BIRTHPLACE": {
+        "versions": ["4.0"],
+        "value": "single",
+        "rfcs": [6474]
+      },
+      "CALADRURI": {
+        "versions": ["3.0", "4.0"],
+        "value": "single",
+        "rfcs": [2739, 6350]
+      },
+      "CALURI": {
+        "versions": ["3.0", "4.0"],
+        "value": "single",
+        "rfcs": [2739, 6350]
+      },
+      "CAPURI": {
+        "versions": ["3.0"],
+        "value": "single",
+        "rfcs": [2739]
+      },
+      "CATEGORIES": {
+        "versions": ["3.0", "4.0"],
+        "value": "list",
+        "rfcs": [2426, 6350]
+      },
+      "CLASS": {
+        "versions": ["3.0"],
+        "value": "single",
+        "rfcs": [2426]
+      },
+      "CLIENTPIDMAP": {
+        "versions": ["4.0"],
+        "value": "structured",
+        "rfcs": [6350]
+      },
+      "CONTACT-URI": {
+        "versions": ["4.0"],
+        "value": "single",
+        "rfcs": [8605]
+      },
+      "CREATED": {
+        "versions": ["4.0"],
+        "value": "single",
+        "rfcs": [9554]
+      },
+      "DEATHDATE": {
+        "versions": ["4.0"],
+        "value": "single",
+        "rfcs": [6474]
+      },
+      "DEATHPLACE": {
+        "versions": ["4.0"],
+        "value": "single",
+        "rfcs": [6474]
+      },
+      "EMAIL": {
+        "versions": ["2.1", "3.0", "4.0"],
+        "value": "single",
+        "rfcs": [2426, 6350]
+      },
+      "EXPERTISE": {
+        "versions": ["4.0"],
+        "value": "single",
+        "rfcs": [6715]
+      },
+      "FBURL": {
+        "versions": ["3.0", "4.0"],
+        "value": "single",
+        "rfcs": [2739, 6350]
+      },
+      "FN": {
+        "versions": ["2.1", "3.0", "4.0"],
+        "value": "single",
+        "rfcs": [2426, 6350]
+      },
+      "GENDER": {
+        "versions": ["4.0"],
+        "value": "structured",
+        "rfcs": [6350]
+      },
+      "GEO": {
+        "versions": ["2.1", "3.0", "4.0"],
+        "value": "structured",
+        "rfcs": [2426, 6350]
+      },
+      "GRAMGENDER": {
+        "versions": ["4.0"],
+        "value": "single",
+        "rfcs": [9554]
+      },
+      "HOBBY": {
+        "versions": ["4.0"],
+        "value": "single",
+        "rfcs": [6715]
+      },
+      "IMPP": {
+        "versions": ["3.0", "4.0"],
+        "value": "single",
+        "rfcs": [4770, 6350]
+      },
+      "INTEREST": {
+        "versions": ["4.0"],
+        "value": "single",
+        "rfcs": [6715]
+      },
+      "KEY": {
+        "versions": ["2.1", "3.0", "4.0"],
+        "value": "single",
+        "rfcs": [2426, 6350]
+      },
+      "KIND": {
+        "versions": ["4.0"],
+        "value": "single",
+        "rfcs": [6350]
+      },
+      "LABEL": {
+        "versions": ["2.1", "3.0"],
+        "value": "single",
+        "rfcs": [2426]
+      },
+      "LANG": {
+        "versions": ["4.0"],
+        "value": "single",
+        "rfcs": [6350]
+      },
+      "LANGUAGE": {
+        "versions": ["4.0"],
+        "value": "single",
+        "rfcs": [9554]
+      },
+      "LOGO": {
+        "versions": ["2.1", "3.0", "4.0"],
+        "value": "single",
+        "rfcs": [2426, 6350]
+      },
+      "MAILER": {
+        "versions": ["2.1", "3.0"],
+        "value": "single",
+        "rfcs": [2426]
+      },
+      "MEMBER": {
+        "versions": ["4.0"],
+        "value": "single",
+        "rfcs": [6350]
+      },
+      "N": {
+        "versions": ["2.1", "3.0", "4.0"],
+        "value": "structured",
+        "rfcs": [2426, 6350, 9554]
+      },
+      "NAME": {
+        "versions": ["3.0"],
+        "value": "single",
+        "rfcs": [2425]
+      },
+      "NICKNAME": {
+        "versions": ["3.0", "4.0"],
+        "value": "list",
+        "rfcs": [2426, 6350]
+      },
+      "NOTE": {
+        "versions": ["2.1", "3.0", "4.0"],
+        "value": "single",
+        "rfcs": [2426, 6350]
+      },
+      "ORG": {
+        "versions": ["2.1", "3.0", "4.0"],
+        "value": "structured",
+        "rfcs": [2426, 6350]
+      },
+      "ORG-DIRECTORY": {
+        "versions": ["4.0"],
+        "value": "single",
+        "rfcs": [6715]
+      },
+      "PHOTO": {
+        "versions": ["2.1", "3.0", "4.0"],
+        "value": "single",
+        "rfcs": [2426, 6350]
+      },
+      "PRODID": {
+        "versions": ["3.0", "4.0"],
+        "value": "single",
+        "rfcs": [2426, 6350]
+      },
+      "PROFILE": {
+        "versions": ["3.0"],
+        "value": "single",
+        "rfcs": [2425]
+      },
+      "PRONOUNS": {
+        "versions": ["4.0"],
+        "value": "single",
+        "rfcs": [9554]
+      },
+      "RELATED": {
+        "versions": ["4.0"],
+        "value": "single",
+        "rfcs": [6350]
+      },
+      "REV": {
+        "versions": ["2.1", "3.0", "4.0"],
+        "value": "single",
+        "rfcs": [2426, 6350]
+      },
+      "ROLE": {
+        "versions": ["2.1", "3.0", "4.0"],
+        "value": "single",
+        "rfcs": [2426, 6350]
+      },
+      "SOCIALPROFILE": {
+        "versions": ["4.0"],
+        "value": "single",
+        "rfcs": [9554]
+      },
+      "SORT-STRING": {
+        "versions": ["3.0"],
+        "value": "single",
+        "rfcs": [2426]
+      },
+      "SOUND": {
+        "versions": ["2.1", "3.0", "4.0"],
+        "value": "single",
+        "rfcs": [2426, 6350]
+      },
+      "SOURCE": {
+        "versions": ["3.0", "4.0"],
+        "value": "single",
+        "rfcs": [2425, 6350]
+      },
+      "TEL": {
+        "versions": ["2.1", "3.0", "4.0"],
+        "value": "single",
+        "rfcs": [2426, 6350]
+      },
+      "TITLE": {
+        "versions": ["2.1", "3.0", "4.0"],
+        "value": "single",
+        "rfcs": [2426, 6350]
+      },
+      "TZ": {
+        "versions": ["2.1", "3.0", "4.0"],
+        "value": "single",
+        "rfcs": [2426, 6350]
+      },
+      "UID": {
+        "versions": ["2.1", "3.0", "4.0"],
+        "value": "single",
+        "rfcs": [2426, 6350]
+      },
+      "URL": {
+        "versions": ["2.1", "3.0", "4.0"],
+        "value": "single",
+        "rfcs": [2426, 6350]
+      },
+      "VERSION": {
+        "versions": ["2.1", "3.0", "4.0"],
+        "value": "single",
+        "rfcs": [2426, 6350]
+      },
+      "XML": {
+        "versions": ["4.0"],
+        "value": "single",
+        "rfcs": [6350]
+      }
+    }
+  },
+  "icalendar": {
+    "components": {
+      "VCALENDAR": {
+        "toplevel": true,
+        "parents": [],
+        "rfcs": [5545]
+      },
+      "VEVENT": {
+        "toplevel": false,
+        "parents": ["VCALENDAR"],
+        "rfcs": [5545]
+      },
+      "VTODO": {
+        "toplevel": false,
+        "parents": ["VCALENDAR"],
+        "rfcs": [5545]
+      },
+      "VJOURNAL": {
+        "toplevel": false,
+        "parents": ["VCALENDAR"],
+        "rfcs": [5545]
+      },
+      "VFREEBUSY": {
+        "toplevel": false,
+        "parents": ["VCALENDAR"],
+        "rfcs": [5545]
+      },
+      "VTIMEZONE": {
+        "toplevel": false,
+        "parents": ["VCALENDAR"],
+        "rfcs": [5545]
+      },
+      "STANDARD": {
+        "toplevel": false,
+        "parents": ["VTIMEZONE"],
+        "rfcs": [5545]
+      },
+      "DAYLIGHT": {
+        "toplevel": false,
+        "parents": ["VTIMEZONE"],
+        "rfcs": [5545]
+      },
+      "VALARM": {
+        "toplevel": false,
+        "parents": ["VEVENT", "VTODO"],
+        "rfcs": [5545]
+      },
+      "PARTICIPANT": {
+        "toplevel": false,
+        "parents": ["VEVENT", "VTODO", "VJOURNAL", "VFREEBUSY"],
+        "rfcs": [9073]
+      },
+      "VLOCATION": {
+        "toplevel": false,
+        "parents": ["VEVENT", "VTODO", "VJOURNAL", "VFREEBUSY", "PARTICIPANT", "VALARM"],
+        "rfcs": [9073, 9074]
+      },
+      "VRESOURCE": {
+        "toplevel": false,
+        "parents": ["VEVENT", "VTODO", "VJOURNAL", "VFREEBUSY", "PARTICIPANT"],
+        "rfcs": [9073]
+      },
+      "VAVAILABILITY": {
+        "toplevel": false,
+        "parents": ["VCALENDAR"],
+        "rfcs": [7953]
+      },
+      "AVAILABLE": {
+        "toplevel": false,
+        "parents": ["VAVAILABILITY"],
+        "rfcs": [7953]
+      }
+    },
+    "properties": {
+      "ACKNOWLEDGED": {
+        "components": ["VALARM"],
+        "value": "single",
+        "rfcs": [9074]
+      },
+      "ACTION": {
+        "components": ["VALARM"],
+        "value": "single",
+        "rfcs": [5545]
+      },
+      "ATTACH": {
+        "components": ["VEVENT", "VTODO", "VJOURNAL", "VALARM", "PARTICIPANT"],
+        "value": "single",
+        "rfcs": [5545, 9073]
+      },
+      "ATTENDEE": {
+        "components": ["VEVENT", "VTODO", "VJOURNAL", "VFREEBUSY", "VALARM"],
+        "value": "single",
+        "rfcs": [5545]
+      },
+      "BUSYTYPE": {
+        "components": ["VAVAILABILITY"],
+        "value": "single",
+        "rfcs": [7953]
+      },
+      "CALENDAR-ADDRESS": {
+        "components": ["PARTICIPANT"],
+        "value": "single",
+        "rfcs": [9073]
+      },
+      "CALSCALE": {
+        "components": ["VCALENDAR"],
+        "value": "single",
+        "rfcs": [5545]
+      },
+      "CATEGORIES": {
+        "components": ["VCALENDAR", "VEVENT", "VTODO", "VJOURNAL", "PARTICIPANT", "VAVAILABILITY", "AVAILABLE"],
+        "value": "list",
+        "rfcs": [5545, 7953, 7986, 9073]
+      },
+      "CLASS": {
+        "components": ["VEVENT", "VTODO", "VJOURNAL", "VAVAILABILITY"],
+        "value": "single",
+        "rfcs": [5545, 7953]
+      },
+      "COLOR": {
+        "components": ["VCALENDAR", "VEVENT", "VTODO", "VJOURNAL"],
+        "value": "single",
+        "rfcs": [7986]
+      },
+      "COMMENT": {
+        "components": ["VEVENT", "VTODO", "VJOURNAL", "VFREEBUSY", "STANDARD", "DAYLIGHT", "PARTICIPANT", "VAVAILABILITY", "AVAILABLE"],
+        "value": "single",
+        "rfcs": [5545, 7953, 9073]
+      },
+      "COMPLETED": {
+        "components": ["VTODO"],
+        "value": "single",
+        "rfcs": [5545]
+      },
+      "CONCEPT": {
+        "components": ["*"],
+        "value": "single",
+        "rfcs": [9253]
+      },
+      "CONFERENCE": {
+        "components": ["VEVENT", "VTODO"],
+        "value": "single",
+        "rfcs": [7986]
+      },
+      "CONTACT": {
+        "components": ["VEVENT", "VTODO", "VJOURNAL", "VFREEBUSY", "PARTICIPANT", "VAVAILABILITY", "AVAILABLE"],
+        "value": "single",
+        "rfcs": [5545, 7953, 9073]
+      },
+      "CREATED": {
+        "components": ["VEVENT", "VTODO", "VJOURNAL", "PARTICIPANT", "VAVAILABILITY", "AVAILABLE"],
+        "value": "single",
+        "rfcs": [5545, 7953, 9073]
+      },
+      "DESCRIPTION": {
+        "components": ["VCALENDAR", "VEVENT", "VTODO", "VJOURNAL", "VALARM", "PARTICIPANT", "VLOCATION", "VRESOURCE", "VAVAILABILITY", "AVAILABLE"],
+        "value": "single",
+        "rfcs": [5545, 7953, 7986, 9073]
+      },
+      "DTEND": {
+        "components": ["VEVENT", "VFREEBUSY", "VAVAILABILITY", "AVAILABLE"],
+        "value": "single",
+        "rfcs": [5545, 7953]
+      },
+      "DTSTAMP": {
+        "components": ["VEVENT", "VTODO", "VJOURNAL", "VFREEBUSY", "PARTICIPANT", "VAVAILABILITY", "AVAILABLE"],
+        "value": "single",
+        "rfcs": [5545, 7953, 9073]
+      },
+      "DTSTART": {
+        "components": ["VEVENT", "VTODO", "VJOURNAL", "VFREEBUSY", "STANDARD", "DAYLIGHT", "VAVAILABILITY", "AVAILABLE"],
+        "value": "single",
+        "rfcs": [5545, 7953]
+      },
+      "DUE": {
+        "components": ["VTODO"],
+        "value": "single",
+        "rfcs": [5545]
+      },
+      "DURATION": {
+        "components": ["VEVENT", "VTODO", "VALARM", "VAVAILABILITY", "AVAILABLE"],
+        "value": "single",
+        "rfcs": [5545, 7953]
+      },
+      "EXDATE": {
+        "components": ["VEVENT", "VTODO", "VJOURNAL", "AVAILABLE"],
+        "value": "list",
+        "rfcs": [5545, 7953]
+      },
+      "EXRULE": {
+        "components": ["VEVENT", "VTODO", "VJOURNAL", "STANDARD", "DAYLIGHT"],
+        "value": "recur",
+        "rfcs": [2445],
+        "deprecated": true
+      },
+      "FREEBUSY": {
+        "components": ["VFREEBUSY"],
+        "value": "list",
+        "rfcs": [5545]
+      },
+      "GEO": {
+        "components": ["VEVENT", "VTODO", "PARTICIPANT", "VLOCATION", "VRESOURCE"],
+        "value": "structured",
+        "rfcs": [5545, 9073]
+      },
+      "IMAGE": {
+        "components": ["VCALENDAR", "VEVENT", "VTODO", "VJOURNAL"],
+        "value": "single",
+        "rfcs": [7986]
+      },
+      "LAST-MODIFIED": {
+        "components": ["VCALENDAR", "VEVENT", "VTODO", "VJOURNAL", "VTIMEZONE", "PARTICIPANT", "VAVAILABILITY", "AVAILABLE"],
+        "value": "single",
+        "rfcs": [5545, 7953, 7986, 9073]
+      },
+      "LINK": {
+        "components": ["*"],
+        "value": "single",
+        "rfcs": [9253]
+      },
+      "LOCATION": {
+        "components": ["VEVENT", "VTODO", "PARTICIPANT", "VAVAILABILITY", "AVAILABLE"],
+        "value": "single",
+        "rfcs": [5545, 7953, 9073]
+      },
+      "LOCATION-TYPE": {
+        "components": ["VLOCATION"],
+        "value": "list",
+        "rfcs": [9073]
+      },
+      "METHOD": {
+        "components": ["VCALENDAR"],
+        "value": "single",
+        "rfcs": [5545]
+      },
+      "NAME": {
+        "components": ["VCALENDAR", "VLOCATION", "VRESOURCE"],
+        "value": "single",
+        "rfcs": [7986, 9073]
+      },
+      "ORGANIZER": {
+        "components": ["VEVENT", "VTODO", "VJOURNAL", "VFREEBUSY", "VAVAILABILITY"],
+        "value": "single",
+        "rfcs": [5545, 7953]
+      },
+      "PARTICIPANT-TYPE": {
+        "components": ["PARTICIPANT"],
+        "value": "single",
+        "rfcs": [9073]
+      },
+      "PERCENT-COMPLETE": {
+        "components": ["VTODO"],
+        "value": "single",
+        "rfcs": [5545]
+      },
+      "PRIORITY": {
+        "components": ["VEVENT", "VTODO", "PARTICIPANT", "VAVAILABILITY"],
+        "value": "single",
+        "rfcs": [5545, 7953, 9073]
+      },
+      "PRODID": {
+        "components": ["VCALENDAR"],
+        "value": "single",
+        "rfcs": [5545]
+      },
+      "PROXIMITY": {
+        "components": ["VALARM"],
+        "value": "single",
+        "rfcs": [9074]
+      },
+      "RDATE": {
+        "components": ["VEVENT", "VTODO", "VJOURNAL", "STANDARD", "DAYLIGHT", "AVAILABLE"],
+        "value": "list",
+        "rfcs": [5545, 7953]
+      },
+      "RECURRENCE-ID": {
+        "components": ["VEVENT", "VTODO", "VJOURNAL", "AVAILABLE"],
+        "value": "single",
+        "rfcs": [5545, 7953]
+      },
+      "REFID": {
+        "components": ["*"],
+        "value": "single",
+        "rfcs": [9253]
+      },
+      "REFRESH-INTERVAL": {
+        "components": ["VCALENDAR"],
+        "value": "single",
+        "rfcs": [7986]
+      },
+      "RELATED-TO": {
+        "components": ["*"],
+        "value": "single",
+        "rfcs": [5545, 9073, 9074, 9253]
+      },
+      "REPEAT": {
+        "components": ["VALARM"],
+        "value": "single",
+        "rfcs": [5545]
+      },
+      "REQUEST-STATUS": {
+        "components": ["VEVENT", "VTODO", "VJOURNAL", "VFREEBUSY", "PARTICIPANT"],
+        "value": "structured",
+        "rfcs": [5545, 9073]
+      },
+      "RESOURCE-TYPE": {
+        "components": ["VRESOURCE"],
+        "value": "single",
+        "rfcs": [9073]
+      },
+      "RESOURCES": {
+        "components": ["VEVENT", "VTODO", "PARTICIPANT"],
+        "value": "list",
+        "rfcs": [5545, 9073]
+      },
+      "RRULE": {
+        "components": ["VEVENT", "VTODO", "VJOURNAL", "STANDARD", "DAYLIGHT", "AVAILABLE"],
+        "value": "recur",
+        "rfcs": [5545, 7953]
+      },
+      "SEQUENCE": {
+        "components": ["VEVENT", "VTODO", "VJOURNAL", "PARTICIPANT", "VAVAILABILITY"],
+        "value": "single",
+        "rfcs": [5545, 7953, 9073]
+      },
+      "SOURCE": {
+        "components": ["VCALENDAR"],
+        "value": "single",
+        "rfcs": [7986]
+      },
+      "STATUS": {
+        "components": ["VEVENT", "VTODO", "VJOURNAL", "PARTICIPANT"],
+        "value": "single",
+        "rfcs": [5545, 9073]
+      },
+      "STRUCTURED-DATA": {
+        "components": ["VEVENT", "VTODO", "VJOURNAL", "VFREEBUSY", "PARTICIPANT", "VLOCATION", "VRESOURCE"],
+        "value": "single",
+        "rfcs": [9073]
+      },
+      "STYLED-DESCRIPTION": {
+        "components": ["VEVENT", "VTODO", "VJOURNAL", "VFREEBUSY", "VALARM", "PARTICIPANT"],
+        "value": "single",
+        "rfcs": [9073]
+      },
+      "SUMMARY": {
+        "components": ["VEVENT", "VTODO", "VJOURNAL", "VALARM", "PARTICIPANT", "VAVAILABILITY", "AVAILABLE"],
+        "value": "single",
+        "rfcs": [5545, 7953, 9073]
+      },
+      "TRANSP": {
+        "components": ["VEVENT"],
+        "value": "single",
+        "rfcs": [5545]
+      },
+      "TRIGGER": {
+        "components": ["VALARM"],
+        "value": "single",
+        "rfcs": [5545]
+      },
+      "TZID": {
+        "components": ["VTIMEZONE"],
+        "value": "single",
+        "rfcs": [5545]
+      },
+      "TZNAME": {
+        "components": ["STANDARD", "DAYLIGHT"],
+        "value": "single",
+        "rfcs": [5545]
+      },
+      "TZOFFSETFROM": {
+        "components": ["STANDARD", "DAYLIGHT"],
+        "value": "single",
+        "rfcs": [5545]
+      },
+      "TZOFFSETTO": {
+        "components": ["STANDARD", "DAYLIGHT"],
+        "value": "single",
+        "rfcs": [5545]
+      },
+      "TZURL": {
+        "components": ["VTIMEZONE"],
+        "value": "single",
+        "rfcs": [5545]
+      },
+      "UID": {
+        "components": ["VCALENDAR", "VEVENT", "VTODO", "VJOURNAL", "VFREEBUSY", "VALARM", "PARTICIPANT", "VLOCATION", "VRESOURCE", "VAVAILABILITY", "AVAILABLE"],
+        "value": "single",
+        "rfcs": [5545, 7953, 7986, 9073, 9074]
+      },
+      "URL": {
+        "components": ["VCALENDAR", "VEVENT", "VTODO", "VJOURNAL", "VFREEBUSY", "PARTICIPANT", "VLOCATION", "VAVAILABILITY"],
+        "value": "single",
+        "rfcs": [5545, 7953, 7986, 9073, 9074]
+      },
+      "VERSION": {
+        "components": ["VCALENDAR"],
+        "value": "single",
+        "rfcs": [5545]
+      }
+    }
+  }
+}

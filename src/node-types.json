@@ -64,9 +64,39 @@
     }
   },
   {
+    "type": "field",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "text",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "group",
     "named": true,
     "fields": {}
+  },
+  {
+    "type": "list_value",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "text",
+          "named": true
+        }
+      ]
+    }
   },
   {
     "type": "parameter",
@@ -153,6 +183,18 @@
         "required": false,
         "types": [
           {
+            "type": "list_value",
+            "named": true
+          },
+          {
+            "type": "recur_value",
+            "named": true
+          },
+          {
+            "type": "structured_value",
+            "named": true
+          },
+          {
             "type": "value",
             "named": true
           }
@@ -164,6 +206,47 @@
     "type": "property_name",
     "named": true,
     "fields": {}
+  },
+  {
+    "type": "recur_part",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "recur_part_name",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "text",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "recur_value",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "recur_part",
+          "named": true
+        }
+      ]
+    }
   },
   {
     "type": "source_file",
@@ -180,6 +263,36 @@
         },
         {
           "type": "property",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "structured_value",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "field",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "text",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "escape_sequence",
           "named": true
         }
       ]
@@ -234,6 +347,10 @@
   },
   {
     "type": "quoted_string",
+    "named": true
+  },
+  {
+    "type": "recur_part_name",
     "named": true
   }
 ]
