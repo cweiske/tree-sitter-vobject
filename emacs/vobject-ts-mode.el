@@ -53,6 +53,13 @@ and `which-function-mode'."
   :type '(repeat string)
   :group 'vobject-ts)
 
+(defface vobject-ts-mode-property-name-face
+  '((t :inherit font-lock-function-name-face))
+  "Face for property names such as METHOD or DTSTART.
+The default differs from `font-lock-string-face' used for values,
+which `font-lock-property-name-face' does not in many themes."
+  :group 'vobject-ts)
+
 ;;; Font lock
 
 (defun vobject-ts-mode--font-lock-settings ()
@@ -66,7 +73,7 @@ and `which-function-mode'."
    :language 'vobject
    :feature 'property
    '((group) @font-lock-constant-face
-     (property_name) @font-lock-property-name-face)
+     (property_name) @vobject-ts-mode-property-name-face)
 
    :language 'vobject
    :feature 'parameter
