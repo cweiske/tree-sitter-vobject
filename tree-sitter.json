@@ -1,0 +1,46 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "vobject",
+      "camelcase": "VObject",
+      "title": "vObject",
+      "scope": "source.vobject",
+      "file-types": [
+        "vcf",
+        "vcard",
+        "ics",
+        "ifb",
+        "ical",
+        "icalendar",
+        "vcs"
+      ],
+      "injection-regex": "^(vobject|vcard|vcf|icalendar|ical|ics)$",
+      "class-name": "TreeSitterVObject",
+      "highlights": "queries/highlights.scm"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "vObject (vCard and iCalendar) grammar for tree-sitter",
+    "authors": [
+      {
+        "name": "Christian Weiske",
+        "email": "cweiske+tree-sitter@cweiske.de"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/cweiske/tree-sitter-vobject"
+    }
+  },
+  "bindings": {
+    "c": true,
+    "go": true,
+    "node": true,
+    "python": true,
+    "rust": true,
+    "swift": true,
+    "zig": false
+  }
+}
