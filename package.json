@@ -7,10 +7,10 @@
     "type": "git",
     "url": "git+https://github.com/cweiske/tree-sitter-vobject.git"
   },
-  "license": "MIT",
+  "license": "CC0-1.0",
   "author": {
-    "name": "Christian Weiske",
-    "email": "cweiske+tree-sitter@cweiske.de"
+    "name": "LLM",
+    "email": "llm@example.org"
   },
   "main": "bindings/node",
   "types": "bindings/node",

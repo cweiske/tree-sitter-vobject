@@ -1,11 +1,11 @@
 ;;; vobject-ts-mode.el --- Major mode for vCard and iCalendar using tree-sitter -*- lexical-binding: t; -*-
 
-;; Author: Christian Weiske <cweiske+tree-sitter@cweiske.de>
+;; Author: LLM <llm@example.org>
 ;; URL: https://github.com/cweiske/tree-sitter-vobject
 ;; Version: 0.1.0
 ;; Package-Requires: ((emacs "29.1"))
 ;; Keywords: languages, calendar, data
-;; SPDX-License-Identifier: MIT
+;; SPDX-License-Identifier: CC0-1.0
 
 ;;; Commentary:
 

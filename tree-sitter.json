@@ -23,12 +23,12 @@
   ],
   "metadata": {
     "version": "0.1.0",
-    "license": "MIT",
+    "license": "CC0-1.0",
     "description": "vObject (vCard and iCalendar) grammar for tree-sitter",
     "authors": [
       {
-        "name": "Christian Weiske",
-        "email": "cweiske+tree-sitter@cweiske.de"
+        "name": "LLM",
+        "email": "llm@example.org"
       }
     ],
     "links": {

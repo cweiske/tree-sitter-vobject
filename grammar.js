@@ -1,7 +1,7 @@
 /**
  * @file vObject (vCard and iCalendar) grammar for tree-sitter
- * @author Christian Weiske <cweiske+tree-sitter@cweiske.de>
- * @license MIT
+ * @author LLM <llm@example.org>
+ * @license CC0-1.0
  *
  * Covers the content line syntax shared by
  * - vCard 2.1, 3.0 (RFC 2425/2426) and 4.0 (RFC 6350)

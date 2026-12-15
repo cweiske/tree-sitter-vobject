@@ -3,7 +3,7 @@ build-backend = "setuptools.build_meta"
 requires = [ "setuptools>=62.4.0", "wheel" ]
 
 [project]
-authors = [ { email = "cweiske+tree-sitter@cweiske.de", name = "Christian Weiske" } ]
+authors = [ { email = "llm@example.org", name = "LLM" } ]
 classifiers = [
   "Intended Audience :: Developers",
   "Topic :: Software Development :: Compilers",
@@ -12,9 +12,9 @@ classifiers = [
 ]
 description = "vObject (vCard and iCalendar) grammar for tree-sitter"
 keywords = [ "incremental", "parsing", "tree-sitter", "vobject" ]
-license.text = "MIT"
+license.text = "CC0-1.0"
 name = "tree-sitter-vobject"
-readme = "README.md"
+readme = "README.rst"
 requires-python = ">=3.10"
 version = "0.1.0"
 

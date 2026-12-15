@@ -1,13 +1,13 @@
 [package]
-authors = [ "Christian Weiske <cweiske+tree-sitter@cweiske.de>" ]
+authors = [ "LLM <llm@example.org>" ]
 autoexamples = false
 categories = [ "parser-implementations", "parsing", "text-editors" ]
 description = "vObject (vCard and iCalendar) grammar for tree-sitter"
 edition = "2024"
 keywords = [ "incremental", "parsing", "tree-sitter", "vobject" ]
-license = "MIT"
+license = "CC0-1.0"
 name = "tree-sitter-vobject"
-readme = "README.md"
+readme = "README.rst"
 repository = "https://github.com/cweiske/tree-sitter-vobject"
 version = "0.1.0"
 
